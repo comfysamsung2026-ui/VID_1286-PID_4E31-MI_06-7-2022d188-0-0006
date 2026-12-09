@@ -1,0 +1,230 @@
+;
+; Module Name : mdiagusb.inf
+;
+; Description : This file contains a Diag device
+;
+; Language : English (32bit and 64bit)
+;
+; Copyright (c) Marvell International Ltd.
+
+
+[Version]
+Signature="$Windows NT$"
+Class=USB
+;ClassGuid={4D36E97E-E325-11CE-BFC1-08002BE10318}
+ClassGuid= {36fc9e60-C465-11CF-8056-444553540000}
+Provider=%ProviderName%
+DriverVer=09/02/2012,2.0.0.2
+CatalogFile.NTx86 = MDiagUSB\mdiagusb_i386.cat
+CatalogFile.NTamd64 = MDiagUSB\mdiagusb_amd64.cat
+
+
+;--------- Manufacturer and Models Sections ----------------------------------
+
+[Manufacturer]
+%MfgName%=Marvell, NTx86, NTamd64
+
+[Marvell]
+
+;------------------------------------NTx86------------------------------------
+[Marvell.NTx86]
+;New HardwareID for multi-mode
+;Add for Nevo and other TD after 920/920S
+;diag
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E3C&MI_00
+;RNDIS,acm,diag
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E38&MI_04
+;diag,adb
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E49&MI_00
+;RNDIS,acm,diag,adb
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E4A&MI_04
+
+;Add for 920/920S
+;diag
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E2C&MI_00
+;acm,diag,RNDIS		
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E28&MI_04
+;RNDIS,acm,diag,adb
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E1A&MI_04
+;diag,adb
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E19&MI_00
+
+;Add for Beam TD
+;Diag,ACM,ADB
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E21&MI_00
+;Diag,ACM
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E30&MI_00
+
+;Add for 988/986
+;Diag,ACM,ADB,mass_storage
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E4D&MI_03
+
+;New HardwareID for multi-mode
+;rndis,acm,diag,usb_mass_storage,adb
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E20&MI_04
+;acm,diag,usb_mass_storage,adb	
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E22&MI_02
+;acm,diag		
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E27&MI_02
+;diag	
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E2C
+
+; Add for DSDT DKB
+; TD Diag
+%MDiagUSBOnTD%=icatusb_DDI, USB\VID_0BB4&PID_4E20&MI_09
+%MDiagUSBOnTD%=icatusb_DDI, USB\VID_0BB4&PID_4E22&MI_07
+%MDiagUSBOnTD%=icatusb_DDI, USB\VID_0BB4&PID_4E24&MI_08
+%MDiagUSBOnTD%=icatusb_DDI, USB\VID_1286&PID_4E21&MI_06
+%MDiagUSBOnTD%=icatusb_DDI, USB\VID_1286&PID_4E23&MI_07
+%MDiagUSBOnTD%=icatusb_DDI, USB\VID_1286&PID_4E27&MI_05
+%MDiagUSBOnTD%=icatusb_DDI, USB\VID_1286&PID_4E2C&MI_01
+; WB(TTC) Diag
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E24&MI_04
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E21&MI_02
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E23&MI_04
+
+; Add for MIFI
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E31&MI_02
+
+
+;------------------------------------NTamd64------------------------------------
+[Marvell.NTamd64]
+;New HardwareID for multi-mode
+;Add for Nevo and other TD after 920/920S
+;diag
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E3C&MI_00
+;RNDIS,acm,diag
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E38&MI_04
+;diag,adb
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E49&MI_00
+;RNDIS,acm,diag,adb
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E4A&MI_04
+
+;Add for 920/920S
+;diag
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E2C&MI_00
+;acm,diag,RNDIS		
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E28&MI_04
+;RNDIS,acm,diag,adb
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E1A&MI_04
+;diag,adb
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E19&MI_00
+
+;Add for Beam TD
+;Diag,ACM,ADB
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E21&MI_00
+;Diag,ACM
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E30&MI_00
+
+;Add for 988/986
+;Diag,ACM,ADB,mass_storage
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E4D&MI_03
+
+;New HardwareID for multi-mode
+;rndis,acm,diag,usb_mass_storage,adb
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E20&MI_04
+;acm,diag,usb_mass_storage,adb	
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E22&MI_02
+;acm,diag		
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E27&MI_02
+;diag	
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E2C
+
+; Add for DSDT DKB
+; TD Diag
+%MDiagUSBOnTD%=icatusb_DDI, USB\VID_0BB4&PID_4E20&MI_09
+%MDiagUSBOnTD%=icatusb_DDI, USB\VID_0BB4&PID_4E22&MI_07
+%MDiagUSBOnTD%=icatusb_DDI, USB\VID_0BB4&PID_4E24&MI_08
+%MDiagUSBOnTD%=icatusb_DDI, USB\VID_1286&PID_4E21&MI_06
+%MDiagUSBOnTD%=icatusb_DDI, USB\VID_1286&PID_4E23&MI_07
+%MDiagUSBOnTD%=icatusb_DDI, USB\VID_1286&PID_4E27&MI_05
+%MDiagUSBOnTD%=icatusb_DDI, USB\VID_1286&PID_4E2C&MI_01
+; WB(TTC) Diag
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_0BB4&PID_4E24&MI_04
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E21&MI_02
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E23&MI_04
+
+; Add for MIFI
+%MDiagUSBOnComposite%=icatusb_DDI, USB\VID_1286&PID_4E31&MI_02
+
+;--------- SourceDiskNames and SourceDiskFiles Section -----------------------
+
+; These sections identify source disks and files for installation.  They are
+; shown here as an example, but commented out.
+
+[SourceDisksNames.x86]
+1 = %InsDisk%,Disk1,,\MDiagUSB\i386
+
+[SourceDisksNames.amd64]
+1 = %InsDisk%,Disk1,,\MDiagUSB\amd64
+
+[SourceDisksFiles]
+mdiagusb.sys = 1,,
+
+;--------- DestinationDirs Section -------------------------------------------
+
+[DestinationDirs]
+Files_Driver = 10,System32\Drivers
+
+; --------- Windows NT -----------------
+
+
+; --------- Manitoba 4000 -----------------
+
+[icatusb_DDI.NT]
+CopyFiles=Files_Driver
+AddReg=icatusb_NT_AddReg
+
+[icatusb_DDI.NT.Services]
+Addservice = mdiagusb, 0x00000002, CommonAddService
+
+[icatusb_DDI.NT.HW]
+AddReg=icatusb.ClassGuidAddReg
+
+[icatusb.ClassGuidAddReg]
+;0C6DE300-4B24-4110-969C-C9AA785F9C53
+HKR,,"Guid",%REG_BINARY%, 00,E3,6D,0C,24,4B,10,41,96,9C,C9,AA,78,5F,9C,53
+HKR,,"Config",%REG_DWORD%, 1
+HKR,,"Version",%REG_DWORD%, 1
+
+[icatusb_NT_AddReg]
+
+
+; --------- AddService (common) -------------
+
+[CommonAddService]
+DisplayName    = %SvcDesc%
+ServiceType    = 1                  ; SERVICE_KERNEL_DRIVER
+StartType      = 3                  ; SERVICE_DEMAND_START
+ErrorControl   = 1                  ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %10%\System32\Drivers\mdiagusb.sys
+
+
+; --------- Files (common) -------------
+
+[Files_Driver]
+mdiagusb.sys
+
+;--------- Strings Section ---------------------------------------------------
+
+[Strings]
+;
+; Non-Localizable Strings
+;
+
+REG_SZ         = 0x00000000
+REG_MULTI_SZ   = 0x00010000
+REG_EXPAND_SZ  = 0x00020000
+REG_BINARY     = 0x00000001
+REG_DWORD      = 0x00010001
+
+MfgName="Marvell"
+ProviderName="Marvell HeFei Branch"
+SvcDesc="Marvell USB Diag driver"
+InsDisk="Marvell USB Diag Installtion Disk"
+; Diag device name on single CP DKB or WB(TTC) Diag device name On DSDT DKB
+MDiagUSBOnComposite = "Marvell DIAG USB Device"
+; TD Diag device name. Only for DSDT DKB
+MDiagUSBOnTD = "Marvell TD DIAG USB Device"
+
+;IPTKMobileOnComposite = "Marvell PTK Mobile Ref Design Composite Device"     // Never use this

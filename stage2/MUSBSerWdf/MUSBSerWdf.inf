@@ -1,0 +1,66 @@
+;
+; MUSBSerWdf.inf - KMDF USB-to-COM driver for Marvell VID_1286 PID_4E31 MI_06
+; Replaces the legacy MUSBSer.sys 1.5.1.0 (2013) on Windows 10/11.
+;
+[Version]
+Signature   = "$Windows NT$"
+Class       = Ports
+ClassGuid   = {4D36E978-E325-11CE-BFC1-08002BE10318}
+Provider    = %ProviderName%
+CatalogFile = MUSBSerWdf.cat
+DriverVer   = 12/08/2026,2.0.0.0
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+MUSBSerWdf.sys = 1,,
+
+[Manufacturer]
+%MfgName% = Marvell, NTamd64.10.0...16299, NTx86.10.0...16299, NTarm64.10.0...16299
+
+[Marvell.NTamd64.10.0...16299]
+%DevName% = MUSB_Inst, USB\VID_1286&PID_4E31&MI_06
+
+[Marvell.NTx86.10.0...16299]
+%DevName% = MUSB_Inst, USB\VID_1286&PID_4E31&MI_06
+
+[Marvell.NTarm64.10.0...16299]
+%DevName% = MUSB_Inst, USB\VID_1286&PID_4E31&MI_06
+
+[MUSB_Inst.NT]
+CopyFiles = MUSB_Files
+AddReg    = MUSB_AddReg
+
+[MUSB_Files]
+MUSBSerWdf.sys
+
+[MUSB_AddReg]
+HKR,,EnumPropPages32,,"MsPorts.dll,SerialPortPropPageProvider"
+
+[MUSB_Inst.NT.Services]
+AddService = MUSBSerWdf, 0x00000002, MUSB_Service
+
+[MUSB_Service]
+DisplayName   = %ServiceName%
+ServiceType   = 1               ; SERVICE_KERNEL_DRIVER
+StartType     = 3               ; SERVICE_DEMAND_START
+ErrorControl  = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary = %13%\MUSBSerWdf.sys
+
+[MUSB_Inst.NT.Wdf]
+KmdfService = MUSBSerWdf, MUSB_WdfSect
+
+[MUSB_WdfSect]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+ProviderName = "Local build"
+MfgName      = "Marvell"
+DevName      = "Marvell Serial Port (MI_06)"
+DiskName     = "MUSBSerWdf Installation Disk"
+ServiceName  = "Marvell USB Serial (KMDF)"

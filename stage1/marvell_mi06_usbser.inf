@@ -1,0 +1,63 @@
+;
+; marvell_mi06_usbser.inf
+; Binds interface MI_06 of the Marvell device (VID_1286 PID_4E31)
+; to the in-box Windows 10/11 CDC ACM driver usbser.sys.
+; No custom .sys is shipped: usbser.sys is already signed by Microsoft.
+;
+[Version]
+Signature   = "$Windows NT$"
+Class       = Ports
+ClassGuid   = {4D36E978-E325-11CE-BFC1-08002BE10318}
+Provider    = %ProviderName%
+DriverVer   = 12/08/2026,1.0.0.0
+CatalogFile = marvell_mi06_usbser.cat
+PnpLockdown = 1
+
+[Manufacturer]
+%MfgName% = DeviceList, NTamd64, NTx86, NTarm64
+
+[DeviceList.NTamd64]
+%DevName_MI06% = DriverInstall, USB\VID_1286&PID_4E31&MI_06
+
+[DeviceList.NTx86]
+%DevName_MI06% = DriverInstall, USB\VID_1286&PID_4E31&MI_06
+
+[DeviceList.NTarm64]
+%DevName_MI06% = DriverInstall, USB\VID_1286&PID_4E31&MI_06
+
+; ---------------------------------------------------------------
+[DriverInstall.NT]
+Include = mdmcpq.inf, usb.inf
+CopyFiles = FakeModemCopyFileSection
+AddReg = DriverInstall.NT.AddReg
+
+[DriverInstall.NT.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,usbser.sys
+HKR,,EnumPropPages32,,"MsPorts.dll,SerialPortPropPageProvider"
+
+[DriverInstall.NT.HW]
+AddReg = DriverInstall.NT.HW.AddReg
+
+[DriverInstall.NT.HW.AddReg]
+; 0 = selective suspend only when no handles are open
+HKR,,IdleUsbSelectiveSuspendPolicy,0x00010001,0
+
+[DriverInstall.NT.Services]
+Include = mdmcpq.inf
+AddService = usbser, 0x00000002, DriverService
+
+[DriverService]
+DisplayName   = %ServiceName%
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %12%\usbser.sys
+LoadOrderGroup = Base
+
+; ---------------------------------------------------------------
+[Strings]
+ProviderName = "Local build"
+MfgName      = "Marvell (inbox usbser)"
+DevName_MI06 = "Marvell Serial Port (MI_06)"
+ServiceName  = "USB Serial (CDC ACM) driver"

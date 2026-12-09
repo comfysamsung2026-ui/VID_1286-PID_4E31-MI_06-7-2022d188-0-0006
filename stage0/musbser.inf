@@ -1,0 +1,301 @@
+;
+;   MUSBSer.INF (for Windows XP/Win7)
+;
+;   Copyright (c) 2011 - 2013, Marvell Technology.
+
+[version]
+signature="$Windows NT$"
+Class=Ports
+ClassGuid={4D36E978-E325-11CE-BFC1-08002BE10318}
+Provider=%Pro%
+DriverVer=10/08/2013, 1.5.1.0
+CatalogFile.NTx86 = MUSBSer\musbser_i386.cat
+CatalogFile.NTamd64 = MUSBSer\musbser_amd64.cat
+
+
+[ControlFlags]
+;
+
+
+
+[DestinationDirs]
+DefaultDestDir=12
+ComPort.NT.Copy=12
+
+[Manufacturer]
+%Pro%=Pro, NTx86, NTamd64
+
+[Pro]
+
+;========================================= 32bit ==================================================
+[Pro.NTx86]
+;sample for a modem only device
+;%ModemOnly%=ComPort, USB\VID_8086&PID_2222
+
+%TTPCom01% = ComPort, USB\VID_0AEB&PID_0012       ;Identifies Vendor = TTPCom, Product = Modem
+;Modem on a composite device.
+%DeviceDesc%=ComPort, USB\VID_0AEB&PID_0023&MI_00
+%DeviceDesc%=ComPort, USB\VID_0AEB&PID_002A&MI_00
+%DeviceDesc%=ComPort, USB\VID_0AEB&PID_0037&MI_00
+%DeviceDesc%=ComPort, USB\VID_0AEB&PID_004F&MI_00
+%DeviceDesc%=ComPort, USB\VID_1286&PID_810D&MI_00
+%DeviceDesc%=ComPort, USB\VID_1286&PID_810E&MI_00
+%DeviceDesc%=ComPort, USB\VID_1286&PID_810F&MI_00
+%DeviceDesc%=ComPort, USB\VID_0525&PID_a4a7
+%DeviceDesc%=ComPort, USB\VID_0525&PID_a4a9
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_0C01&MI_02
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_0C02&MI_02
+%DeviceDesc%=ComPort, USB\VID_18d1&PID_4e27
+%DeviceDesc%=ComPort, USB\VID_18d1&PID_4e21&MI_00
+%DeviceDesc%=ComPort, USB\VID_0bb4&PID_4e27
+%DeviceDesc%=ComPort, USB\VID_0bb4&PID_4e23&MI_02
+%DeviceDesc%=ComPort, USB\VID_0bb4&PID_4e2b&MI_00
+%DeviceDesc%=ComPort, USB\VID_1286&PID_4e20&MI_02
+
+; For 920/920S
+; ACM
+%DeviceDesc%=ComPort, USB\VID_1286&PID_4E2A&MI_00
+; RNDIS,ACM,diag
+%DeviceDesc%=ComPort, USB\VID_1286&PID_4E28&MI_02
+; ACM,adb
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_4E1C&MI_00
+; ACM,diag, adb
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_4E1A&MI_02
+
+; Add for DSDT DKB
+; ACM device name on single CP DKB or WB(TTC) ACM device name On DSDT DKB
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_4E20&MI_02
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_4E22&MI_00
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_4E24&MI_02
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_4E2A&MI_00
+%DeviceDesc%=ComPort, USB\VID_1286&PID_4E21&MI_00
+%DeviceDesc%=ComPort, USB\VID_1286&PID_4E23&MI_02
+%DeviceDesc%=ComPort, USB\VID_1286&PID_4E27&MI_00
+%DeviceDesc%=ComPort, USB\VID_1286&PID_4E2B&MI_00
+
+; TD ACM device name. Only for DSDT DKB
+%DeviceDescOnTD%=ComPort, USB\VID_0BB4&PID_4E20&MI_07
+%DeviceDescOnTD%=ComPort, USB\VID_0BB4&PID_4E22&MI_05
+%DeviceDescOnTD%=ComPort, USB\VID_0BB4&PID_4E24&MI_06
+%DeviceDescOnTD%=ComPort, USB\VID_0BB4&PID_4E2A&MI_04
+%DeviceDescOnTD%=ComPort, USB\VID_1286&PID_4E21&MI_04
+%DeviceDescOnTD%=ComPort, USB\VID_1286&PID_4E23&MI_05
+%DeviceDescOnTD%=ComPort, USB\VID_1286&PID_4E27&MI_03
+%DeviceDescOnTD%=ComPort, USB\VID_1286&PID_4E2B&MI_03
+
+;For Nevo and other TD Modem after 920/920S
+; ACM
+%DeviceDesc% = ComPort, USB\VID_1286&PID_4E3A&MI_00
+; RNDIS,ACM,diag
+%DeviceDesc% = ComPort, USB\VID_1286&PID_4E38&MI_02
+; ACM,adb
+%DeviceDesc% = ComPort, USB\VID_0BB4&PID_4E4C&MI_00
+; ACM,diag,adb
+%DeviceDesc% = ComPort, USB\VID_0BB4&PID_4E4A&MI_02
+
+
+; For SS Beam TD
+; ACM,MTP
+%DeviceDesc% = ComPort, USB\VID_1286&PID_4E37&MI_01
+; ACM,PTP
+%DeviceDesc% = ComPort, USB\VID_1286&PID_4E39&MI_01
+; RNDIS,ACM
+%DeviceDesc% = ComPort, USB\VID_1286&PID_4E3D&MI_02
+; RNDIS,ACM
+%DeviceDesc% = ComPort, USB\VID_1286&PID_4E51&MI_02
+; ACM,MTP,ADB
+%DeviceDesc% = ComPort, USB\VID_0BB4&PID_4E41&MI_01
+; ACM,PTP,ADB
+%DeviceDesc% = ComPort, USB\VID_0BB4&PID_4E43&MI_01
+; RNDIS,ACM,ADB
+%DeviceDesc% = ComPort, USB\VID_0BB4&PID_4E44&MI_02
+;Diag,ACM,ADB
+%DeviceDesc% = ComPort, USB\VID_0BB4&PID_4E21&MI_01
+;Diag,ACM
+%DeviceDesc% = ComPort, USB\VID_1286&PID_4E30&MI_01
+
+;Add for 988/986
+;Diag,ACM,ADB,mass_storage
+%DeviceDesc% = ComPort, USB\VID_0BB4&PID_4E4D&MI_01
+
+;Add for DSDS of 988/986 and later
+%DeviceDesc_2nd% = ComPort, USB\VID_1286&PID_4E30&MI_03
+%DeviceDesc_2nd% = ComPort, USB\VID_1286&PID_4E37&MI_03
+%DeviceDesc_2nd% = ComPort, USB\VID_1286&PID_4E38&MI_05
+%DeviceDesc_2nd% = ComPort, USB\VID_1286&PID_4E39&MI_03
+%DeviceDesc_2nd% = ComPort, USB\VID_1286&PID_4E3D&MI_04
+%DeviceDesc_2nd% = ComPort, USB\VID_1286&PID_4E51&MI_04
+%DeviceDesc_2nd% = ComPort, USB\VID_0BB4&PID_4E21&MI_04
+%DeviceDesc_2nd% = ComPort, USB\VID_0BB4&PID_4E41&MI_04
+%DeviceDesc_2nd% = ComPort, USB\VID_0BB4&PID_4E43&MI_04
+%DeviceDesc_2nd% = ComPort, USB\VID_0BB4&PID_4E44&MI_05
+%DeviceDesc_2nd% = ComPort, USB\VID_0BB4&PID_4E4A&MI_06
+
+;Add for Marvell Serial port class
+%DeviceDesc_Serial% = ComPort, USB\Vid_1286&Pid_4e31&MI_04
+%DeviceDesc_Serial% = ComPort, USB\Vid_1286&Pid_4e33
+
+;========================================= 64bit ==================================================
+[Pro.NTamd64]
+;sample for a modem only device
+;%ModemOnly%=ComPort, USB\VID_8086&PID_2222
+
+%TTPCom01% = ComPort, USB\VID_0AEB&PID_0012       ;Identifies Vendor = TTPCom, Product = Modem
+;Modem on a composite device.
+%DeviceDesc%=ComPort, USB\VID_0AEB&PID_0023&MI_00
+%DeviceDesc%=ComPort, USB\VID_0AEB&PID_002A&MI_00
+%DeviceDesc%=ComPort, USB\VID_0AEB&PID_0037&MI_00
+%DeviceDesc%=ComPort, USB\VID_0AEB&PID_004F&MI_00
+%DeviceDesc%=ComPort, USB\VID_1286&PID_810D&MI_00
+%DeviceDesc%=ComPort, USB\VID_1286&PID_810E&MI_00
+%DeviceDesc%=ComPort, USB\VID_1286&PID_810F&MI_00
+%DeviceDesc%=ComPort, USB\VID_0525&PID_a4a7
+%DeviceDesc%=ComPort, USB\VID_0525&PID_a4a9
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_0C01&MI_02
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_0C02&MI_02
+%DeviceDesc%=ComPort, USB\VID_18d1&PID_4e27
+%DeviceDesc%=ComPort, USB\VID_18d1&PID_4e21&MI_00
+%DeviceDesc%=ComPort, USB\VID_0bb4&PID_4e27
+%DeviceDesc%=ComPort, USB\VID_0bb4&PID_4e23&MI_02
+%DeviceDesc%=ComPort, USB\VID_0bb4&PID_4e2b&MI_00
+%DeviceDesc%=ComPort, USB\VID_1286&PID_4e20&MI_02
+
+; For 920/920S
+; ACM
+%DeviceDesc%=ComPort, USB\VID_1286&PID_4E2A&MI_00
+; RNDIS,ACM,diag
+%DeviceDesc%=ComPort, USB\VID_1286&PID_4E28&MI_02
+; ACM,adb
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_4E1C&MI_00
+; ACM,diag, adb
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_4E1A&MI_02
+
+; Add for DSDT DKB
+; ACM device name on single CP DKB or WB(TTC) ACM device name On DSDT DKB
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_4E20&MI_02
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_4E22&MI_00
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_4E24&MI_02
+%DeviceDesc%=ComPort, USB\VID_0BB4&PID_4E2A&MI_00
+%DeviceDesc%=ComPort, USB\VID_1286&PID_4E21&MI_00
+%DeviceDesc%=ComPort, USB\VID_1286&PID_4E23&MI_02
+%DeviceDesc%=ComPort, USB\VID_1286&PID_4E27&MI_00
+%DeviceDesc%=ComPort, USB\VID_1286&PID_4E2B&MI_00
+
+; TD ACM device name. Only for DSDT DKB
+%DeviceDescOnTD%=ComPort, USB\VID_0BB4&PID_4E20&MI_07
+%DeviceDescOnTD%=ComPort, USB\VID_0BB4&PID_4E22&MI_05
+%DeviceDescOnTD%=ComPort, USB\VID_0BB4&PID_4E24&MI_06
+%DeviceDescOnTD%=ComPort, USB\VID_0BB4&PID_4E2A&MI_04
+%DeviceDescOnTD%=ComPort, USB\VID_1286&PID_4E21&MI_04
+%DeviceDescOnTD%=ComPort, USB\VID_1286&PID_4E23&MI_05
+%DeviceDescOnTD%=ComPort, USB\VID_1286&PID_4E27&MI_03
+%DeviceDescOnTD%=ComPort, USB\VID_1286&PID_4E2B&MI_03
+
+
+;For Nevo and other TD Modem after 920/920S
+; ACM
+%DeviceDesc% = ComPort, USB\VID_1286&PID_4E3A&MI_00
+; RNDIS,ACM,diag
+%DeviceDesc% = ComPort, USB\VID_1286&PID_4E38&MI_02
+; ACM,adb
+%DeviceDesc% = ComPort, USB\VID_0BB4&PID_4E4C&MI_00
+; ACM,diag,adb
+%DeviceDesc% = ComPort, USB\VID_0BB4&PID_4E4A&MI_02
+
+
+; For SS Beam TD
+; ACM,MTP
+%DeviceDesc% = ComPort, USB\VID_1286&PID_4E37&MI_01
+; ACM,PTP
+%DeviceDesc% = ComPort, USB\VID_1286&PID_4E39&MI_01
+; RNDIS,ACM
+%DeviceDesc% = ComPort, USB\VID_1286&PID_4E3D&MI_02
+; RNDIS,ACM
+%DeviceDesc% = ComPort, USB\VID_1286&PID_4E51&MI_02
+; ACM,MTP,ADB
+%DeviceDesc% = ComPort, USB\VID_0BB4&PID_4E41&MI_01
+; ACM,PTP,ADB
+%DeviceDesc% = ComPort, USB\VID_0BB4&PID_4E43&MI_01
+; RNDIS,ACM,ADB
+%DeviceDesc% = ComPort, USB\VID_0BB4&PID_4E44&MI_02
+;Diag,ACM,ADB
+%DeviceDesc% = ComPort, USB\VID_0BB4&PID_4E21&MI_01
+;Diag,ACM
+%DeviceDesc% = ComPort, USB\VID_1286&PID_4E30&MI_01
+
+;Add for 988/986
+;Diag,ACM,ADB,mass_storage
+%DeviceDesc% = ComPort, USB\VID_0BB4&PID_4E4D&MI_01
+
+;Add for DSDS of 988/986 and later
+%DeviceDesc_2nd% = ComPort, USB\VID_1286&PID_4E30&MI_03
+%DeviceDesc_2nd% = ComPort, USB\VID_1286&PID_4E37&MI_03
+%DeviceDesc_2nd% = ComPort, USB\VID_1286&PID_4E38&MI_05
+%DeviceDesc_2nd% = ComPort, USB\VID_1286&PID_4E39&MI_03
+%DeviceDesc_2nd% = ComPort, USB\VID_1286&PID_4E3D&MI_04
+%DeviceDesc_2nd% = ComPort, USB\VID_1286&PID_4E51&MI_04
+%DeviceDesc_2nd% = ComPort, USB\VID_0BB4&PID_4E21&MI_04
+%DeviceDesc_2nd% = ComPort, USB\VID_0BB4&PID_4E41&MI_04
+%DeviceDesc_2nd% = ComPort, USB\VID_0BB4&PID_4E43&MI_04
+%DeviceDesc_2nd% = ComPort, USB\VID_0BB4&PID_4E44&MI_05
+%DeviceDesc_2nd% = ComPort, USB\VID_0BB4&PID_4E4A&MI_06
+
+;Add for Marvell Serial port class
+%DeviceDesc_Serial% = ComPort, USB\Vid_1286&Pid_4e31&MI_04
+%DeviceDesc_Serial% = ComPort, USB\Vid_1286&Pid_4e33
+
+[ComPort.NT]
+CopyFiles=ComPort.NT.Copy
+AddReg=ComPort.NT.AddReg
+
+[ComPort.NT.HW]
+AddReg=ComPort.NT.HW.AddReg
+
+[ComPort.NT.Copy]
+MUSBSer.sys
+
+[ComPort.NT.AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,MUSBSer.sys
+HKR,,EnumPropPages32,,"MsPorts.dll,SerialPortPropPageProvider"
+
+[ComPort.AddReg]
+HKR,"Parameters","DebugLevel",0x10001,5
+
+[ComPort.NT.HW.AddReg]
+;HKR,,"UpperFilters",0x00010000,"mfilter"
+
+[ComPort.NT.Services]
+AddService = MUSBSer, 0x00000002, Serial_Service_Inst
+
+[Serial_Service_Inst]
+DisplayName    = %Serial.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_SYSTEM_START (this driver may do detection)
+ErrorControl   = 1               ; SERVICE_ERROR_IGNORE
+ServiceBinary  = %12%\MUSBSer.sys
+AddReg         = ComPort.AddReg
+LoadOrderGroup = Base
+
+[SourceDisksNames.x86]
+1=%Pro.Disk%,Disk1,,\MUSBSer\i386
+
+[SourceDisksNames.amd64]
+1=%Pro.Disk%,Disk1,,\MUSBSer\amd64
+
+
+[SourceDisksFiles]
+MUSBSer.sys=1
+
+[Strings]
+Pro = "Marvell Hefei"
+Pro.Disk="Marvell AT Interface Installtion Disk"
+Serial.SVCDESC   = "Marvell AT Interface driver"
+TTPCom01 = "TTPCom Embedded USB Modem"
+; ACM device name on single CP DKB or WB(TTC) ACM device name On DSDT DKB
+DeviceDesc = "Marvell Modem Device"
+DeviceDesc_2nd = "Marvell Modem Device 2"
+; TD ACM device name. Only for DSDT DKB
+DeviceDescOnTD = "Marvell TD Modem Device"
+; Marvell Serial port name. For all serial port class device, except modem
+DeviceDesc_Serial = "Marvell Serial Port"
